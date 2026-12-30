@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#070824">
+<title>มีอะไรจะให้ดู</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@700&family=Kanit:wght@300;500;700&family=Sriracha&family=Trirong:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="spark">
+<canvas id="city" aria-hidden="true"></canvas>
+<canvas id="pier" aria-hidden="true"></canvas>
+<div class="moon" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="sound" class="sound" aria-pressed="true" aria-label="เสียงเพลง">♫</button>
+
+<main>
+  <button class="scene invite" data-name="spark" id="invite">
+    <span id="i-small"></span><strong id="i-title"></strong><em>แตะที่หน้าจอเพื่อจุดพลุ</em>
+  </button>
+
+  <section class="scene" data-name="book" hidden>
+    <div class="book" id="book">
+      <button class="cover" id="cover" aria-label="เปิดสมุด Our Story">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M60 50C36 50 20 38 14 18M60 50c24 0 40-12 46-32"/><path d="M22 32c-8 0-12-4-14-9M34 43c-9 2-15 0-19-5M27 26c1-7-1-12-5-16M39 38c1-8-1-13-5-17M98 32c8 0 12-4 14-9M86 43c9 2 15 0 19-5M93 26c-1-7 1-12 5-16M81 38c-1-8 1-13 5-17"/></g><path d="M60 36C44 25 48 12 55 13q4 1 5 5 1-4 5-5c7-1 11 12-5 23Z" fill="currentColor"/></svg>
+        <span class="cover-title">Our Story</span>
+        <span class="cover-year" id="cover-year"></span>
+      </button>
+      <div class="spread" id="spread" hidden>
+        <div class="page left" id="left"></div>
+        <div class="page right" id="right"></div>
+        <div class="rings" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="prev" hidden>ก่อนหน้า</button>
+      <button class="btn" id="next">เปิดสมุด</button>
+    </div>
+  </section>
+
+  <section class="scene" data-name="gifts" hidden>
+    <header><h2 id="gift-hint" aria-live="polite"></h2></header>
+    <div class="boxes" id="boxes"></div>
+    <div class="parcel" id="parcel" hidden>
+      <div id="coupon-slot"></div>
+      <canvas id="paper"></canvas>
+      <div class="ribbon" id="ribbon"><i class="v"></i><i class="h"></i>
+        <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M56 42 36 76l14-3 6 5 8-34ZM64 42l20 34-14-3-6 5-8-34Z"/><path d="M58 38C44 6 10 0 6 18c-4 18 6 34 20 34 14 0 26-6 32-14ZM62 38C76 6 110 0 114 18c4 18-6 34-20 34-14 0-26-6-32-14Z"/><rect x="49" y="28" width="22" height="22" rx="7"/></svg>
+      </div>
+    </div>
+    <div class="actions"><button class="btn" id="act" hidden></button></div>
+  </section>
+
+  <section class="scene" data-name="count" hidden>
+    <div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" class="ticks"/><circle cx="100" cy="100" r="84" class="ring" id="ring" pathLength="100"/></svg><b id="num" role="timer" aria-live="assertive"></b></div>
+  </section>
+
+  <section class="scene" data-name="finale" hidden>
+    <h2 class="hny">Happy New Year <span id="hny-year"></span></h2>
+    <div class="reel"><div class="strip" id="strip"></div></div>
+    <p class="ending" id="ending"></p>
+    <p class="sign" id="sign"></p>
+    <div class="actions">
+      <button class="btn" id="mine">ดูคูปองของเธอ</button>
+      <button class="btn ghost" id="again">ดูอีกครั้ง</button>
+    </div>
+  </section>
+</main>
+
+<div class="pile" id="pile" hidden><button class="btn pile-hint" id="sweep">ถูหน้าจอเพื่อปัดรูปออก</button></div>
+
+<dialog id="wallet" aria-label="คูปองของเธอ">
+  <div id="wallet-list"></div>
+  <form method="dialog"><button class="btn">ปิด</button></form>
+</dialog>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
