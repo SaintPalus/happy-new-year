@@ -17,9 +17,15 @@ const daysTalking = () => { const n = new Date(); return Math.round((Date.UTC(n.
 const labelOf = (p) => p.label || thaiDate(p.after || 0);
 
 /* ---------- เสียง ---------- */
-let ac, master, noise, song, muted = false, started = false;
+let ac, master, noise, song, muted = false, started = false, playing = false;
 function startAudio() {
-  if (started) return;
+  if (!started) startSfx();
+  if (playing || document.body.dataset.scene === "wait") return; // หน้าพลุที่ล็อกอยู่ยังไม่เล่นเพลง
+  playing = true;
+  if (CONFIG.music) { song = new Audio(CONFIG.music); song.loop = true; song.volume = CONFIG.musicVolume ?? .5; song.muted = muted; song.play().catch(() => {}); }
+  else if (ac) musicBox();
+}
+function startSfx() {
   started = true;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (AC) {
@@ -28,8 +34,6 @@ function startAudio() {
     noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
     const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
-  if (CONFIG.music) { song = new Audio(CONFIG.music); song.loop = true; song.volume = CONFIG.musicVolume ?? .5; song.muted = muted; song.play().catch(() => {}); }
-  else if (ac) musicBox();
 }
 function musicBox() {
   const chords = [[0, 7, 12, 16], [-5, 2, 7, 11], [-3, 4, 9, 12], [-7, 0, 5, 9]], tune = [16, null, 19, 17, 14, null, 11, 14, 12, null, 16, 12, 9, 12, 14, null];
@@ -158,7 +162,7 @@ function frame(now) {
 
 /* ---------- 1. จุดพลุที่ท่าน้ำ ---------- */
 let HZ, DPR, glyph = null, fuse = 1, burning = false; // HZ = เส้นขอบน้ำ, fuse = สายชนวนที่เหลือ
-const onPier = () => document.body.dataset.scene === "spark";
+const onPier = () => ["spark", "wait"].includes(document.body.dataset.scene);
 const tube = () => ({ x: W / 2, y: HZ + (H - HZ) * .34, h: Math.max(34, H * .075) });
 // ท่าน้ำ: t = 0 ปลายไกล, 1 ขอบจอ
 const pier = (t) => { const e = t * t; return { y: HZ + (H - HZ) * (.12 + .88 * e), half: Math.min(W * .62, H * .7) * (.1 + .75 * e) }; };
@@ -237,7 +241,7 @@ function drawPier(dt) {
     ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = .26; ctx.translate(0, HZ); ctx.scale(1, -(H - HZ) / HZ);
     ctx.drawImage(fx, 0, 0, W * DPR, HZ * DPR, 0, -HZ, W, HZ); ctx.restore();
   }
-  ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; drawTube(dt);
+  ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; if (document.body.dataset.scene === "spark") drawTube(dt);
 }
 $("invite").onclick = async () => {
   if (burning || fuse < 1) return;
@@ -487,6 +491,16 @@ $("i-small").textContent = CONFIG.invite; $("i-title").textContent = CONFIG.titl
 $("cover-year").textContent = CONFIG.newYear - 1;
 $("hny-year").textContent = CONFIG.newYear;
 $("sign").textContent = `ถึง${CONFIG.to} จาก${CONFIG.from}`;
-begin(); resize();
+
+/* ---------- หน้าพลุก่อนถึงเวลาเปิด ---------- */
+const locked = () => Date.now() < Date.parse(CONFIG.unlockAt) && !new URLSearchParams(location.search).has("preview");
+$("wait-text").textContent = CONFIG.waitText;
+$("wait").onclick = (e) => { startAudio(); e.detail ? launch(e.clientX, Math.min(e.clientY, H * .5)) : launch(); };
+if (locked()) {
+  go("wait");
+  const auto = setInterval(() => { if (!document.hidden) launch(); }, calm ? 2500 : 1300);
+  const gate = setInterval(() => { if (!locked()) { clearInterval(auto); clearInterval(gate); begin(); } }, 500);
+} else begin();
+resize();
 addEventListener("resize", resize);
 requestAnimationFrame(frame);

@@ -48,13 +48,16 @@ body[data-scene="gifts"] #fx { z-index: 6; }
 
 /* ท่าน้ำ จุดพลุ */
 #pier, .moon { transition: opacity 1.2s; }
-body:not([data-scene="spark"]) #pier, body[data-scene="spark"] .moon { opacity: 0; }
+body:not([data-scene="spark"]):not([data-scene="wait"]) #pier, body[data-scene="spark"] .moon, body[data-scene="wait"] .moon { opacity: 0; }
+.wait { width: 100%; justify-content: flex-end; gap: 0; padding-bottom: 4.6rem; font: 300 1.05rem/1.75 "Kanit", "Leelawadee UI", sans-serif; text-shadow: 0 0 .5rem #070824, 0 0 .2rem #070824; }
+.wait:focus-visible { outline-offset: -8px; }
+.wait span { text-wrap: balance; }
 .invite { width: 100%; justify-content: flex-start; padding-top: 17vh; gap: 0; font: 300 1.05rem/1.75 "Kanit", "Leelawadee UI", sans-serif; transition: opacity .5s; }
 .invite:focus-visible { outline-offset: -8px; }
 .invite.out { opacity: 0; pointer-events: none; }
 .invite span { font-size: clamp(1.1rem, 3.4vmin, 1.7rem); }
 .invite strong { font-weight: 500; font-size: clamp(2rem, 7vmin, 3.8rem); line-height: 1.5; background: linear-gradient(90deg, #ffb35c, #ffe3b0); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.invite em { font-style: normal; font-size: 1rem; color: #d6d4ee; animation: pulse 1.8s infinite alternate; }
+.invite em, .wait em { font-style: normal; font-size: 1rem; color: #d6d4ee; animation: pulse 1.8s infinite alternate; }
 @keyframes pulse { from { opacity: .55; } }
 
 /* โพลารอยด์ */
@@ -64,7 +67,7 @@ body:not([data-scene="spark"]) #pier, body[data-scene="spark"] .moon { opacity: 
 .polaroid small { font: 400 .95rem/2.1 var(--display); white-space: nowrap; text-align: center; }
 .pile { position: fixed; inset: 0; z-index: 10; touch-action: none; cursor: grab; overflow: hidden; }
 .pile .polaroid { position: absolute; padding: .6rem .6rem 0; pointer-events: none; }
-.pile-hint { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 40; white-space: nowrap; box-shadow: 0 .4rem 1.5rem #0006; }
+.pile-hint { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 9999; white-space: nowrap; box-shadow: 0 .4rem 1.5rem #0006; }
 
 /* สมุด */
 .book { --pw: min(21rem, 43vw, 50vh); --ph: calc(var(--pw) * 1.28); position: relative; perspective: 1800px; }
@@ -97,7 +100,9 @@ body:not([data-scene="spark"]) #pier, body[data-scene="spark"] .moon { opacity: 
   background: radial-gradient(circle at .25rem 50%, #2a1a20 0 .17rem, transparent .2rem), radial-gradient(circle at 1.55rem 50%, #2a1a20 0 .17rem, transparent .2rem), linear-gradient(transparent 42%, #caa66a 42% 50%, #8a683a 50% 58%, transparent 58%) center / 72% 100% no-repeat;
   background-size: 100% 1.5rem, 100% 1.5rem, 72% 1.5rem; background-repeat: repeat-y; }
 @media (orientation: portrait) { /* จอมือถือแนวตั้ง: เปิดขึ้นแบบปฏิทิน */
-  .book { --pw: min(80vw, 24rem, 40vh); --ph: calc(var(--pw) * .98); }
+  .scene:not(.invite) { padding-bottom: 4.6rem; } /* เว้นที่ให้ป้าย Netlify มุมล่าง ไม่ให้บังปุ่ม */
+  .scene[data-name="book"] { padding-top: 3.8rem; gap: .8rem; }
+  .book { --pw: min(80vw, 24rem, 40vh); --pw: min(80vw, 24rem, (100dvh - 13.2rem) / 1.96); --ph: calc(var(--pw) * .98); }
   .cover { height: calc(var(--pw) * 1.35); }
   .spread { grid-template-columns: var(--pw); }
   .leaf { left: .5rem; top: 50%; transform-origin: 50% 0; }
@@ -156,7 +161,8 @@ dialog::backdrop { background: #070824d9; }
   .scene header { top: 13vh; }
   .boxes { flex-wrap: wrap; gap: 2.5vh 3vw; margin-top: 8vh; }
   .boxes button { width: min(43vw, 17rem); }
-  .parcel { margin-top: 9vh; }
+  .scene[data-name="gifts"] header { top: 4.9rem; }
+  .parcel { margin-top: 9vh; width: min(19rem, 72vw, 33vh); }
   .page p, .leaf p { font-size: 1.12rem; }
   #wallet-list .coupon { min-height: 16rem; }
   #wallet-list .coupon svg { width: 34%; }
